@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Redis: список{% endblock %}
+
+{% block body %}
+    <h1>Список (List)</h1>
+    <p>Список — последовательность строк. <code>LPUSH</code> добавляет элемент в начало, <code>LRANGE</code> возвращает диапазон (например последние 10). Удобно для ленты событий или очереди.</p>
+
+    <h2>Добавить в начало (LPUSH)</h2>
+    <form method="post" action="{{ path('app_redis_list') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_list') }}">
+        <label>Элемент: <input type="text" name="item" placeholder="Новая запись"></label>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Содержимое списка (LRANGE 0 -1)</h2>
+    <ul>
+        {% for item in items %}
+            <li>{{ item }}</li>
+        {% else %}
+            <li><em>Список пуст</em></li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{{ path('app_redis_index') }}">← Назад к обзору Redis</a></p>
+{% endblock %}

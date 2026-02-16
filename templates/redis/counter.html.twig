@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Redis: счётчик{% endblock %}
+
+{% block body %}
+    <h1>Счётчик (INCR / DECR)</h1>
+    <p>В Redis ключ может хранить целое число. Команды <code>INCR</code> и <code>DECR</code> увеличивают и уменьшают его <strong>атомарно</strong> (без гонок между запросами).</p>
+
+    <p><strong>Текущее значение:</strong> {{ count }}</p>
+
+    <form method="post" action="{{ path('app_redis_counter') }}" style="display:inline">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_counter') }}">
+        <input type="hidden" name="action" value="incr">
+        <button type="submit">+1</button>
+    </form>
+    <form method="post" action="{{ path('app_redis_counter') }}" style="display:inline">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_counter') }}">
+        <input type="hidden" name="action" value="decr">
+        <button type="submit">−1</button>
+    </form>
+    <form method="post" action="{{ path('app_redis_counter') }}" style="display:inline">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_counter') }}">
+        <input type="hidden" name="action" value="reset">
+        <button type="submit">Сбросить в 0</button>
+    </form>
+
+    <p><a href="{{ path('app_redis_index') }}">← Назад к обзору Redis</a></p>
+{% endblock %}

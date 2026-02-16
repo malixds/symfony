@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Redis — обзор{% endblock %}
+
+{% block body %}
+    <h1>Redis в Symfony</h1>
+    <p>На этой странице показано подключение к Redis и базовые возможности. Ниже — ссылки на демо по типам данных.</p>
+
+    <h2>Подключение</h2>
+    {% if ping %}
+        <p><strong>PING:</strong> Redis отвечает (подключение работает).</p>
+    {% else %}
+        <p><strong>PING:</strong> Нет ответа. Проверьте, что контейнер <code>symfony-redis</code> запущен и <code>REDIS_DSN</code> в <code>.env</code> указывает на <code>redis://redis:6379</code>.</p>
+    {% endif %}
+
+    <h2>Информация о сервере (INFO)</h2>
+    <ul>
+        <li><strong>Версия:</strong> {{ info.server.redis_version ?? '—' }}</li>
+        <li><strong>Подключённых клиентов:</strong> {{ info.clients.connected_clients ?? '—' }}</li>
+        <li><strong>Использовано памяти:</strong> {{ info.memory.used_memory_human ?? '—' }}</li>
+        <li><strong>Количество ключей (db0):</strong> {{ info.keyspace.db0 ?? '0' }}</li>
+    </ul>
+
+    <h2>Демо</h2>
+    <ul>
+        <li><a href="{{ path('app_redis_key_value') }}">Ключ–значение и TTL</a> — SET, GET, время жизни ключа.</li>
+        <li><a href="{{ path('app_redis_counter') }}">Счётчик</a> — INCR / DECR (атомарный счётчик).</li>
+        <li><a href="{{ path('app_redis_list') }}">Список</a> — LPUSH, LRANGE (очередь / последние N записей).</li>
+        <li><a href="{{ path('app_redis_hash') }}">Хеш</a> — HSET, HGETALL (объект «ключ → поля»).</li>
+        <li><a href="{{ path('app_post_index') }}">Посты</a> — затем откройте любой пост по ссылке и добавьте в URL <code>/redis/cache-demo/&lt;id&gt;</code> (например <code>/redis/cache-demo/1</code>) — демо кэша (cache-aside) для поста.</li>
+    </ul>
+
+    <p><a href="{{ path('app_post_index') }}">← К списку постов</a></p>
+{% endblock %}

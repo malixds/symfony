@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Redis: ключ–значение и TTL{% endblock %}
+
+{% block body %}
+    <h1>Ключ – значение и TTL</h1>
+    <p>Redis хранит пары <em>ключ → строка</em>. Можно задать время жизни (TTL) в секундах — после этого ключ исчезнет.</p>
+
+    {% if message %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <h2>Записать ключ (SET / SETEX)</h2>
+    <form method="post" action="{{ path('app_redis_key_value') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_key_value') }}">
+        <label>Ключ: <input type="text" name="key" placeholder="my_key"></label><br>
+        <label>Значение: <input type="text" name="value" placeholder="Hello Redis"></label><br>
+        <label>TTL (сек, 0 = без срока): <input type="number" name="ttl" value="0" min="0"></label><br>
+        <button type="submit">Записать</button>
+    </form>
+
+    <h2>Прочитать ключ (GET)</h2>
+    <form method="post" action="{{ path('app_redis_key_value') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('redis_key_value') }}">
+        <label>Ключ: <input type="text" name="get_key" placeholder="my_key"></label>
+        <button type="submit">Прочитать</button>
+    </form>
+
+    {% if value is not null %}
+        <p><strong>Значение:</strong> {{ value }}</p>
+        <p><strong>TTL:</strong> {{ ttl >= 0 ? ttl ~ ' сек' : (ttl == -1 ? 'без срока' : 'ключ не найден') }}</p>
+    {% endif %}
+
+    <p><a href="{{ path('app_redis_index') }}">← Назад к обзору Redis</a></p>
+{% endblock %}
